@@ -1,0 +1,542 @@
+Processing started: 2026-07-24 18:35:09.281893
+
+
+============================================================
+Processing: GSE100833
+============================================================
+  Files: GSE100833_RAW.tar, GSE100833_series_matrix.txt.gz
+
+[GSE100833] Processing series_matrix (microarray)...
+  Loading: GSE100833_series_matrix.txt.gz
+    Expression: 54715 probes x 1717 samples
+    Sample info: 19 columns
+    Groups: Public on Jul 07 2017, Public on Jul 11 2018
+    -> Saved: GSE100833_expression_matrix.xlsx
+    -> Saved: GSE100833_sample_info.xlsx
+    -> Saved: GSE100833_expression_and_sample_info.xlsx
+
+============================================================
+Processing: GSE100922
+============================================================
+  Files: GSE100922_RAW.tar, GSE100922_series_matrix.txt.gz
+
+[GSE100922] Processing series_matrix (microarray)...
+  Loading: GSE100922_series_matrix.txt.gz
+    Expression: 18547 probes x 42 samples
+    Sample info: 29 columns
+    Groups: Ileocolonic+L4, Colonic, Ileocolonic, Ileal+L4
+    -> Saved: GSE100922_expression_matrix.xlsx
+    -> Saved: GSE100922_sample_info.xlsx
+    -> Saved: GSE100922_expression_and_sample_info.xlsx
+
+============================================================
+Processing: GSE107865
+============================================================
+  Files: GSE107865_RAW.tar, GSE107865_series_matrix.txt.gz
+
+[GSE107865] Processing series_matrix (microarray)...
+  Loading: GSE107865_series_matrix.txt.gz
+    Expression: 24351 probes x 22 samples
+    Sample info: 26 columns
+    Groups: Responder, Non-responder
+    -> Saved: GSE107865_expression_matrix.xlsx
+    -> Saved: GSE107865_sample_info.xlsx
+    -> Saved: GSE107865_expression_and_sample_info.xlsx
+
+============================================================
+Processing: GSE11499
+============================================================
+  Files: GSE11499_RAW.tar, GSE11499_series_matrix.txt.gz
+
+[GSE11499] Processing series_matrix (microarray)...
+  Loading: GSE11499_series_matrix.txt.gz
+    log2 transform (max=85962)
+    Expression: 54675 probes x 11 samples
+    Sample info: 8 columns
+    Groups: No group info found
+    -> Saved: GSE11499_expression_matrix.xlsx
+    -> Saved: GSE11499_sample_info.xlsx
+    -> Saved: GSE11499_expression_and_sample_info.xlsx
+
+============================================================
+Processing: GSE122618
+============================================================
+  Files: GSE122618_JManyeDE_report.xlsx
+  No recognizable data files found
+
+============================================================
+Processing: GSE125527
+============================================================
+  Files: GSE125527_Bcell_cluster.csv.gz, GSE125527_cell_id_colnames.csv.gz, GSE125527_cell_metadata.csv.gz, GSE125527_gene_id_rownames.csv.gz, GSE125527_oldPatientId-newPatientId.csv.gz, GSE125527_RAW.tar, GSE125527_Tcell_cluster.csv.gz, GSE125527_UMI_cell_table_sparse.csv.gz
+  Only RAW.tar available - need to extract and process CEL/fastq files
+
+============================================================
+Processing: GSE126124
+============================================================
+  Files: GSE126124_RAW.tar, GSE126124_series_matrix.txt.gz
+
+[GSE126124] Processing series_matrix (microarray)...
+  Loading: GSE126124_series_matrix.txt.gz
+    Expression: 33297 probes x 176 samples
+    Sample info: 15 columns
+    Groups: No group info found
+    -> Saved: GSE126124_expression_matrix.xlsx
+    -> Saved: GSE126124_sample_info.xlsx
+    -> Saved: GSE126124_expression_and_sample_info.xlsx
+
+============================================================
+Processing: GSE134809
+============================================================
+  Files: GSE134809_RAW.tar
+  Only RAW.tar available - need to extract and process CEL/fastq files
+
+============================================================
+Processing: GSE138009
+============================================================
+  Files: GSE138009-GPL17586_series_matrix.txt.gz, GSE138009-GPL20301_series_matrix.txt.gz, GSE138009_RAW.tar
+
+[GSE138009] Processing series_matrix (microarray)...
+  Loading: GSE138009-GPL17586_series_matrix.txt.gz
+    Expression: 43267 probes x 443 samples
+    Sample info: 17 columns
+    Groups: CD, IBDu, Other, UC
+    -> Saved: GSE138009_expression_matrix.xlsx
+    -> Saved: GSE138009_sample_info.xlsx
+    -> Saved: GSE138009_expression_and_sample_info.xlsx
+  Loading: GSE138009-GPL20301_series_matrix.txt.gz
+    Expression: 0 probes x 4 samples
+    Sample info: 11 columns
+    Groups: No group info found
+    -> Saved: GSE138009_expression_matrix.xlsx
+    -> Saved: GSE138009_sample_info.xlsx
+    -> Saved: GSE138009_expression_and_sample_info.xlsx
+
+============================================================
+Processing: GSE143507
+============================================================
+  Files: GSE143507_RAW.tar
+  Only RAW.tar available - need to extract and process CEL/fastq files
+
+============================================================
+Processing: GSE155301
+============================================================
+  Files: GSE155301_gene_counts.csv.gz, GSE155301_normalized_gene_counts_blood.tsv.gz, GSE155301_normalized_gene_counts_colon.tsv.gz
+
+[GSE155301] Processing gene counts...
+  Raw counts: 53801 x 12
+    -> Saved: GSE155301_gene_counts_expression.xlsx
+  Normalized blood: 25514 x 7
+    -> Saved: GSE155301_normalized_blood_expression.xlsx
+
+============================================================
+Processing: GSE155302
+============================================================
+  Files: GSE155302_miRNA_counts.csv.gz, GSE155302_normalized_miRNA_counts_blood.tsv.gz, GSE155302_normalized_miRNA_counts_colon.tsv.gz
+
+[GSE155302] Processing miRNA counts...
+  miRNA counts: 1978 x 12
+    -> Saved: GSE155302_miRNA_expression.xlsx
+
+============================================================
+Processing: GSE159034
+============================================================
+  Files: GSE159034_Linear_NormalizedExpression.txt.gz, GSE159034_RAW.tar
+
+[GSE159034] Processing linear normalized expression...
+  Expression: 21760 x 25
+    -> Saved: GSE159034_expression_matrix.xlsx
+
+============================================================
+Processing: GSE161031
+============================================================
+  Files: GSE161031_CD.SP140.raw_gene_counts_matrix.tab.gz
+
+[GSE161031] Processing raw gene counts...
+  Counts: 57773 x 32
+    -> Saved: GSE161031_expression_matrix.xlsx
+
+============================================================
+Processing: GSE163314
+============================================================
+  Files: GSE163314_All.combined.metadata.csv.gz, GSE163314_RAW.tar
+  Only RAW.tar available - need to extract and process CEL/fastq files
+
+============================================================
+Processing: GSE169568
+============================================================
+  Files: GSE169568_non-normalized.txt.gz, GSE169568_RAW.tar, GSE169568_series_matrix.txt.gz
+
+[GSE169568] Processing...
+
+[GSE169568] Processing series_matrix (microarray)...
+  Loading: GSE169568_series_matrix.txt.gz
+    Expression: 11727 probes x 205 samples
+    Sample info: 15 columns
+    Groups: Symptomatic control, Ulcerative colitis, Crohn's disease, Healthy control
+    -> Saved: GSE169568_expression_matrix.xlsx
+    -> Saved: GSE169568_sample_info.xlsx
+    -> Saved: GSE169568_expression_and_sample_info.xlsx
+  Non-normalized: 48416 x 0
+    -> Saved: GSE169568_non_normalized_expression.xlsx
+
+============================================================
+Processing: GSE169569
+============================================================
+  Files: GSE169569_RAW.tar
+  Only RAW.tar available - need to extract and process CEL/fastq files
+
+============================================================
+Processing: GSE169570
+============================================================
+  Files: GSE169570_RAW.tar
+  Only RAW.tar available - need to extract and process CEL/fastq files
+
+============================================================
+Processing: GSE171770
+============================================================
+  Files: GSE171770_Clinical_Information_FUTURE.xlsx, GSE171770_RawCounts_biopsy_Olamkicept.csv.gz, GSE171770_RawCounts_blood_Olamkicept.csv.gz
+
+[GSE171770] Processing blood counts + clinical info...
+  Blood counts: 57528 x 0
+    -> Saved: GSE171770_blood_counts_expression.xlsx
+  Clinical info: 89 x 31
+    -> Saved: GSE171770_sample_info.xlsx
+
+============================================================
+Processing: GSE177044
+============================================================
+  Files: GSE177044_raw_counts2.csv.gz, GSE177044_raw_countsPSC.csv.gz, GSE177044_raw_read_counts.csv.gz
+
+[GSE177044] Processing raw counts...
+  GSE177044_raw_counts2.csv.gz: 63677 x 247
+    -> Saved: GSE177044_raw_counts2_expression.xlsx
+    -> Saved: GSE177044_raw_counts2_sample_info.xlsx
+  GSE177044_raw_countsPSC.csv.gz: 63677 x 298
+    -> Saved: GSE177044_raw_countsPSC_expression.xlsx
+    -> Saved: GSE177044_raw_countsPSC_sample_info.xlsx
+  GSE177044_raw_read_counts.csv.gz: 63677 x 493
+    -> Saved: GSE177044_raw_read_counts_expression.xlsx
+    -> Saved: GSE177044_raw_read_counts_sample_info.xlsx
+
+============================================================
+Processing: GSE186507
+============================================================
+  Files: GSE186507_MSCCR_Blood_adjcounts.txt.gz, GSE186507_MSCCR_Blood_counts.txt.gz
+
+[GSE186507] Processing MSCCR blood counts...
+  Counts: 56632 x 1030
+    -> Saved: GSE186507_expression_matrix.xlsx
+    -> Saved: GSE186507_sample_info.xlsx
+
+============================================================
+Processing: GSE186963
+============================================================
+  Files: GSE186963_RAW.tar, GSE186963_series_matrix.txt.gz
+
+[GSE186963] Processing series_matrix (microarray)...
+  Loading: GSE186963_series_matrix.txt.gz
+    Expression: 19577 probes x 72 samples
+    Sample info: 20 columns
+    Groups: Non-responder, Responder
+    -> Saved: GSE186963_expression_matrix.xlsx
+    -> Saved: GSE186963_sample_info.xlsx
+    -> Saved: GSE186963_expression_and_sample_info.xlsx
+
+============================================================
+Processing: GSE189185
+============================================================
+  Files: GSE189185_RAW.tar
+  Only RAW.tar available - need to extract and process CEL/fastq files
+
+============================================================
+Processing: GSE190564
+============================================================
+  Files: 
+  Empty directory, skipping
+
+============================================================
+Processing: GSE191297
+============================================================
+  Files: GSE191297_RAW.tar
+  Only RAW.tar available - need to extract and process CEL/fastq files
+
+============================================================
+Processing: GSE191328
+============================================================
+  Files: GSE191328_RAW.tar
+  Only RAW.tar available - need to extract and process CEL/fastq files
+
+============================================================
+Processing: GSE191331
+============================================================
+  Files: GSE191331-GPL20301_series_matrix.txt.gz
+
+[GSE191331] Processing series_matrix (microarray)...
+  Loading: GSE191331-GPL20301_series_matrix.txt.gz
+    Expression: 0 probes x 201 samples
+    Sample info: 20 columns
+    Groups: UC, CD
+    -> Saved: GSE191331_expression_matrix.xlsx
+    -> Saved: GSE191331_sample_info.xlsx
+    -> Saved: GSE191331_expression_and_sample_info.xlsx
+
+============================================================
+Processing: GSE21231
+============================================================
+  Files: GSE21231_RAW.tar, GSE21231_series_matrix.txt.gz
+
+[GSE21231] Processing series_matrix (microarray)...
+  Loading: GSE21231_series_matrix.txt.gz
+    Expression: 21176 probes x 40 samples
+    Sample info: 18 columns
+    Groups: No group info found
+    -> Saved: GSE21231_expression_matrix.xlsx
+    -> Saved: GSE21231_sample_info.xlsx
+    -> Saved: GSE21231_expression_and_sample_info.xlsx
+
+============================================================
+Processing: GSE214600
+============================================================
+  Files: GSE214600_Peters_et_al_raw_counts_matrix.csv.gz
+
+[GSE214600] Processing raw counts matrix...
+  Counts: 38925 x 403
+    -> Saved: GSE214600_expression_matrix.xlsx
+    -> Saved: GSE214600_sample_info.xlsx
+
+============================================================
+Processing: GSE237994
+============================================================
+  Files: GSE237994_hairpin_counts.csv.gz, GSE237994_mature_counts.csv.gz
+
+[GSE237994] Processing miRNA counts...
+  GSE237994_hairpin_counts.csv.gz: 52 x 1856
+    -> Saved: GSE237994_hairpin_counts_expression.xlsx
+  GSE237994_mature_counts.csv.gz: 52 x 1671
+    -> Saved: GSE237994_mature_counts_expression.xlsx
+
+============================================================
+Processing: GSE242140
+============================================================
+  Files: GSE242140_RAW.tar, GSE242140_series_matrix.txt.gz
+
+[GSE242140] Processing series_matrix (microarray)...
+  Loading: GSE242140_series_matrix.txt.gz
+    Expression: 58341 probes x 20 samples
+    Sample info: 13 columns
+    Groups: Ulcerative colitis, Crohn's disease
+    -> Saved: GSE242140_expression_matrix.xlsx
+    -> Saved: GSE242140_sample_info.xlsx
+    -> Saved: GSE242140_expression_and_sample_info.xlsx
+
+============================================================
+Processing: GSE247146
+============================================================
+  Files: GSE247146_NormalizationMatrix_T0_RvsNR_GS.xlsx, GSE247146_RawMatrix_T0_RvsNR.xlsx
+
+[GSE247146] Processing Excel matrices...
+  GSE247146_NormalizationMatrix_T0_RvsNR_GS.xlsx: 20722 x 26
+    -> Saved: GSE247146_GSE247146_NormalizationMatrix_T0_RvsNR_GS_expression.xlsx
+  GSE247146_RawMatrix_T0_RvsNR.xlsx: 46188 x 25
+    -> Saved: GSE247146_GSE247146_RawMatrix_T0_RvsNR_expression.xlsx
+
+============================================================
+Processing: GSE250488
+============================================================
+  Files: GSE250488_blood_RNA.h5ad.gz, GSE250488_blood_RNA.rds.gz, GSE250488_RAW.tar
+  Only RAW.tar available - need to extract and process CEL/fastq files
+
+============================================================
+Processing: GSE250498
+============================================================
+  Files: GSE250498_RAW.tar
+  Only RAW.tar available - need to extract and process CEL/fastq files
+
+============================================================
+Processing: GSE261334
+============================================================
+  Files: GSE261334_RAW.tar
+  Only RAW.tar available - need to extract and process CEL/fastq files
+
+============================================================
+Processing: GSE274965
+============================================================
+  Files: GSE274965_Processed_data_file.txt.gz
+
+[GSE274965] Processing...
+  Data: 117796 x 10
+    -> Saved: GSE274965_expression_matrix.xlsx
+
+============================================================
+Processing: GSE284677
+============================================================
+  Files: GSE284677_RAW.tar
+  Only RAW.tar available - need to extract and process CEL/fastq files
+
+============================================================
+Processing: GSE298194
+============================================================
+  Files: GSE298194_feature_reference.csv.gz, GSE298194_RAW.tar
+  Only RAW.tar available - need to extract and process CEL/fastq files
+
+============================================================
+Processing: GSE317366
+============================================================
+  Files: GSE317366_SomaScan_1-3k_pediatric_IBD_raw_data.xlsx
+
+[GSE317366] Processing SomaScan data...
+  SomaScan: 1310 x 53
+    -> Saved: GSE317366_expression_matrix.xlsx
+
+============================================================
+Processing: GSE319270
+============================================================
+  Files: GSE319270_RAW.tar
+  Only RAW.tar available - need to extract and process CEL/fastq files
+
+============================================================
+Processing: GSE32148
+============================================================
+  Files: GSE32148_matrix_processed_peripheralBlood.txt.gz, GSE32148_matrix_signal_peripheralBlood.txt.gz, GSE32148_RAW.tar, GSE32148_series_matrix.txt.gz
+
+[GSE32148] Processing peripheral blood matrices...
+
+[GSE32148] Processing series_matrix (microarray)...
+  Loading: GSE32148_series_matrix.txt.gz
+    Expression: 485577 probes x 48 samples
+    Sample info: 17 columns
+    Groups: Crohn's disease, normal, ulcerative colitis
+    -> Saved: GSE32148_expression_matrix.xlsx
+    -> Saved: GSE32148_sample_info.xlsx
+    -> Saved: GSE32148_expression_and_sample_info.xlsx
+  !! Error: line 1 did not have 145 elements
+  !! Error: duplicate 'row.names' are not allowed
+
+============================================================
+Processing: GSE32149
+============================================================
+  Files: GSE32149_RAW.tar, GSE32149_series_matrix.txt.gz
+
+[GSE32149] Processing series_matrix (microarray)...
+  Loading: GSE32149_series_matrix.txt.gz
+    Expression: 485577 probes x 73 samples
+    Sample info: 16 columns
+    Groups: Public on Jun 01 2013, Public on Apr 05 2012, Public on Dec 18 2013
+    -> Saved: GSE32149_expression_matrix.xlsx
+    -> Saved: GSE32149_sample_info.xlsx
+    -> Saved: GSE32149_expression_and_sample_info.xlsx
+
+============================================================
+Processing: GSE32273
+============================================================
+  Files: GSE32273_RAW.tar, GSE32273_series_matrix.txt.gz
+
+[GSE32273] Processing series_matrix (microarray)...
+  Loading: GSE32273_series_matrix.txt.gz
+    Expression: 7752 probes x 132 samples
+    Sample info: 15 columns
+    Groups: ulcerative colitis, healthy control
+    -> Saved: GSE32273_expression_matrix.xlsx
+    -> Saved: GSE32273_sample_info.xlsx
+    -> Saved: GSE32273_expression_and_sample_info.xlsx
+
+  >>> DEG Analysis for GSE32273 <<<
+  Groups found: ulcerative colitis, healthy control
+  Control: healthy control, IBD: ulcerative colitis
+  Running: ulcerative colitis_vs_healthy control
+    Up=0 Down=0
+    -> Saved: ulcerative colitis_vs_healthy control_DEG_results.xlsx
+
+============================================================
+Processing: GSE330122
+============================================================
+  Files: GSE330122_integrated_seurat_object_all12donors.rds, GSE330122_RAW.tar
+  Only RAW.tar available - need to extract and process CEL/fastq files
+
+============================================================
+Processing: GSE33943
+============================================================
+  Files: GSE33943_RAW.tar, GSE33943_series_matrix.txt.gz
+
+[GSE33943] Processing series_matrix (microarray)...
+  Loading: GSE33943_series_matrix.txt.gz
+    Expression: 54675 probes x 58 samples
+    Sample info: 8 columns
+    Groups: No group info found
+    -> Saved: GSE33943_expression_matrix.xlsx
+    -> Saved: GSE33943_sample_info.xlsx
+    -> Saved: GSE33943_expression_and_sample_info.xlsx
+
+============================================================
+Processing: GSE66824
+============================================================
+  Files: GSE66824_RAW.tar, GSE66824_series_matrix.txt.gz
+
+[GSE66824] Processing series_matrix (microarray)...
+  Loading: GSE66824_series_matrix.txt.gz
+    Expression: 54715 probes x 66 samples
+    Sample info: 18 columns
+    Groups: IBS;IBS, IBD;IBD
+    -> Saved: GSE66824_expression_matrix.xlsx
+    -> Saved: GSE66824_sample_info.xlsx
+    -> Saved: GSE66824_expression_and_sample_info.xlsx
+
+============================================================
+Processing: GSE81961
+============================================================
+  Files: GSE81961_RAW.tar, GSE81961_series_matrix.txt.gz
+
+[GSE81961] Processing series_matrix (microarray)...
+  Loading: GSE81961_series_matrix.txt.gz
+    Expression: 485512 probes x 40 samples
+    Sample info: 17 columns
+    Groups: Crohn, Control
+    -> Saved: GSE81961_expression_matrix.xlsx
+    -> Saved: GSE81961_sample_info.xlsx
+    -> Saved: GSE81961_expression_and_sample_info.xlsx
+
+  >>> DEG Analysis for GSE81961 <<<
+  Groups found: Crohn, Control
+  Control: Control, IBD: Crohn
+  Running: Crohn_vs_Control
+    Up=616 Down=1216
+    -> Saved: Crohn_vs_Control_DEG_results.xlsx
+
+============================================================
+Processing: GSE83381
+============================================================
+  Files: GSE83381_RAW.tar
+  Only RAW.tar available - need to extract and process CEL/fastq files
+
+============================================================
+Processing: GSE86434
+============================================================
+  Files: GSE86434_non-normalized_data.txt.gz, GSE86434_RAW.tar, GSE86434_series_matrix.txt.gz
+
+[GSE86434] Processing...
+
+[GSE86434] Processing series_matrix (microarray)...
+  Loading: GSE86434_series_matrix.txt.gz
+    Expression: 46835 probes x 251 samples
+    Sample info: 30 columns
+    Groups: UC (Ulcerative colitis), CD (Crohn's disease), HL (Healthy control (Lab volunteer)), HC (Healthy control), IB (IBS), ID (IBD-U), OT (Other), DI (Diverticular disease), HF (Healthy control with FHx)
+    -> Saved: GSE86434_expression_matrix.xlsx
+    -> Saved: GSE86434_sample_info.xlsx
+    -> Saved: GSE86434_expression_and_sample_info.xlsx
+  !! Error: line 9 did not have 518 elements
+
+============================================================
+Processing: GSE87648
+============================================================
+  Files: GSE87648_processedMethWb.txt.gz, GSE87648_RAW.tar, GSE87648_series_matrix.txt.gz, GSE87648_UnprocessedMethSignalIntensities.txt.gz
+
+[GSE87648] Processing methylation data...
+
+[GSE87648] Processing series_matrix (microarray)...
+  Loading: GSE87648_series_matrix.txt.gz
+    Expression: 0 probes x 384 samples
+    Sample info: 17 columns
+    Groups: CD, HS, HL, UC
+    -> Saved: GSE87648_expression_matrix.xlsx
+    -> Saved: GSE87648_sample_info.xlsx
+    -> Saved: GSE87648_expression_and_sample_info.xlsx

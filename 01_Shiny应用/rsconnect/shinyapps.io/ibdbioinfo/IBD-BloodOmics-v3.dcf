@@ -1,0 +1,10 @@
+name: IBD-BloodOmics-v3
+title:
+username: ibdbioinfo
+account: ibdbioinfo
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 17646617
+bundleId: 12337324
+url: https://ibdbioinfo.shinyapps.io/IBD-BloodOmics-v3/
+version: 1

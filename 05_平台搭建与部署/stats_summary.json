@@ -1,0 +1,30 @@
+{
+  "total_datasets": 63,
+  "has_sample_info": 40,
+  "has_expression": 45,
+  "has_deg": 39,
+  "has_plots": 31,
+  "total_degs": 1359,
+  "total_expr_size": 2481871045,
+  "total_sam_size": 1523513471,
+  "types": {
+    "Transcriptome": 40,
+    "Methylation": 7,
+    "scRNA": 10,
+    "miRNA": 4,
+    "VDJ": 1,
+    "SNP": 1
+  },
+  "size_categories": {
+    "large(large_files>50MB)": 11,
+    "medium(1-50MB)": 27,
+    "small(<1MB)": 25
+  },
+  "deg_distribution": {
+    "1-10": 18,
+    "11-30": 7,
+    "31-50": 4,
+    "51-100": 4,
+    "100+": 6
+  }
+}

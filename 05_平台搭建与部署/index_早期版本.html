@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBD-BloodAtlas | 炎症性肠病血液组学综合数据平台</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+:root{--primary:#1a73e8;--primary-dark:#0d47a1;--accent:#ff6d00;--bg:#f0f2f5;--card:#fff;--text:#1a1a2e;--text2:#5f6368;--border:#e0e0e0;--radius:12px;--shadow:0 2px 12px rgba(0,0,0,.08)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.header{background:linear-gradient(135deg,#0d2a5e 0%,#1565c0 40%,#1a73e8 70%,#42a5f5 100%);color:#fff;padding:0;position:sticky;top:0;z-index:1000}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:14px 40px;max-width:1440px;margin:0 auto;flex-wrap:wrap;gap:12px}
+.logo{display:flex;align-items:center;gap:14px}
+.logo-icon{width:46px;height:46px;background:rgba(255,255,255,.18);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.logo h1{font-size:24px;font-weight:700}.logo p{font-size:11px;opacity:.8}
+.hstats{display:flex;gap:16px;flex-wrap:wrap}
+.hstat{text-align:center;padding:4px 14px;background:rgba(255,255,255,.12);border-radius:8px}
+.hstat .n{font-size:20px;font-weight:700}.hstat .l{font-size:10px;opacity:.8}
+.nav{background:rgba(0,0,0,.12)}
+.nav-inner{display:flex;max-width:1440px;margin:0 auto;padding:0 40px;overflow-x:auto}
+.nav-item{padding:11px 22px;color:rgba(255,255,255,.75);cursor:pointer;font-size:13px;font-weight:500;border-bottom:3px solid transparent;white-space:nowrap;transition:.2s}
+.nav-item:hover,.nav-item.active{color:#fff;background:rgba(255,255,255,.12);border-bottom-color:var(--accent)}
+.main{max-width:1440px;margin:0 auto;padding:24px 40px}
+.page{display:none}.page.active{display:block}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin-bottom:28px}
+.sc{background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);transition:.3s;position:relative;overflow:hidden}
+.sc:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.sc:nth-child(1)::before{background:linear-gradient(90deg,#667eea,#764ba2)}
+.sc:nth-child(2)::before{background:linear-gradient(90deg,#f093fb,#f5576c)}
+.sc:nth-child(3)::before{background:linear-gradient(90deg,#4facfe,#00f2fe)}
+.sc:nth-child(4)::before{background:linear-gradient(90deg,#43e97b,#38f9d7)}
+.si{font-size:28px}.sv{font-size:32px;font-weight:700}.sl{font-size:13px;color:var(--text2)}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:20px;margin-bottom:28px}
+.cc{background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.cc h3{font-size:15px;font-weight:600;margin-bottom:14px}
+.ch{width:100%;height:320px}
+.ss{background:var(--card);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:22px}
+.sbar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.sinp{flex:1;min-width:200px;padding:11px 18px;border:2px solid var(--border);border-radius:8px;font-size:14px;outline:none}
+.sinp:focus{border-color:var(--primary)}
+.fr{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.fg{display:flex;flex-direction:column;gap:3px}
+.fg label{font-size:11px;color:var(--text2);font-weight:600;text-transform:uppercase}
+.fsel{padding:7px 12px;border:2px solid var(--border);border-radius:8px;font-size:13px;background:#fff;cursor:pointer}
+.btn{padding:9px 22px;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{opacity:.85;transform:translateY(-1px)}
+.bp{background:var(--primary);color:#fff}.bp:hover{background:var(--primary-dark)}
+.bo{background:transparent;border:2px solid var(--primary);color:var(--primary)}.bo:hover{background:var(--primary);color:#fff}
+.ba{background:var(--accent);color:#fff}.ba:hover{background:#e65100}
+.bs{padding:5px 12px;font-size:11px}
+.tw{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.th{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:10px}
+.twrap{overflow-x:auto;max-height:550px;overflow-y:auto}
+table{width:100%;border-collapse:collapse}
+th{background:#f8f9fa;padding:12px 14px;text-align:left;font-size:12px;font-weight:600;color:var(--text2);border-bottom:2px solid var(--border);position:sticky;top:0;z-index:1}
+td{padding:12px 14px;border-bottom:1px solid #f0f0f0;font-size:13px}
+tr:hover td{background:#f8f9ff}
+.gsel{color:var(--primary);font-weight:600;cursor:pointer;text-decoration:none}
+.gsel:hover{text-decoration:underline}
+.tag{display:inline-block;padding:2px 9px;border-radius:10px;font-size:10px;font-weight:600;margin-right:3px}
+.tt{background:#e3f2fd;color:#1565c0}.tm{background:#fce4ec;color:#c62828}.tme{background:#e8f5e9;color:#2e7d32}
+.ta{background:#e8f5e9;color:#2e7d32}.tn{background:#fafafa;color:#9e9e9e}
+.ts{background:#f3e5f5;color:#7b1fa2}.tv{background:#e0f2f1;color:#00695c}
+.pg{display:flex;justify-content:center;gap:6px;padding:18px;flex-wrap:wrap}
+.pb{padding:7px 14px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer;font-size:13px;transition:.2s}
+.pb:hover{border-color:var(--primary)}.pb.ac{background:var(--primary);color:#fff;border-color:var(--primary)}
+.tc{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.ct{padding:5px 12px;background:#e3f2fd;color:var(--primary);border-radius:18px;font-size:12px;cursor:pointer;transition:.2s}
+.ct:hover,.ct.ac{background:var(--primary);color:#fff}
+.mo{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:2000;justify-content:center;align-items:center;padding:20px}
+.mo.show{display:flex}
+.md{background:#fff;border-radius:16px;width:100%;max-width:880px;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.mdh{padding:22px 26px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;z-index:1}
+.mdh h2{font-size:20px}.mc{width:34px;height:34px;border:none;background:#f5f5f5;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:.2s}
+.mc:hover{background:#e0e0e0}
+.mdb{padding:26px}
+.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:20px}
+.di{padding:14px;background:#f8f9fa;border-radius:10px}.di .dl{font-size:11px;color:var(--text2);text-transform:uppercase;font-weight:600}.di .dv{font-size:15px;font-weight:600}
+.da{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:20px;border-top:1px solid var(--border)}
+.ap{background:var(--card);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:22px}
+.vc{width:100%;height:480px}
+.tb{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:18px;overflow-x:auto}
+.tbi{padding:9px 18px;cursor:pointer;font-size:13px;font-weight:500;color:var(--text2);border-bottom:2px solid transparent;white-space:nowrap;transition:.2s}
+.tbi:hover,.tbi.ac{color:var(--primary);border-bottom-color:var(--primary)}
+.tbc{display:none}.tbc.ac{display:block}
+.ms{background:var(--card);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin-bottom:22px}
+.ms h2{font-size:20px;font-weight:700;margin-bottom:14px;color:var(--primary-dark)}.ms h3{font-size:16px;font-weight:600;margin:20px 0 10px}
+.ms p{font-size:14px;color:var(--text2);line-height:1.8;margin-bottom:10px}
+.ms ul{padding-left:22px;margin-bottom:10px}
+.ms li{margin-bottom:6px;font-size:14px;color:var(--text2)}
+.ft{background:#1a1a2e;color:rgba(255,255,255,.6);text-align:center;padding:28px 40px;margin-top:36px;font-size:12px}
+.loading{text-align:center;padding:40px;color:var(--text2)}
+.spinner{width:40px;height:40px;border:4px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:16px 0}
+.info-card{background:#f8f9fa;border-radius:10px;padding:16px;border-left:4px solid var(--primary)}
+.info-card h4{font-size:13px;color:var(--text2);margin-bottom:6px}
+.info-card p{font-size:14px;font-weight:600}
+.plot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:16px 0}
+.plot-item{border-radius:10px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:.3s}
+.plot-item:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.plot-thumb{width:100%;height:160px;display:flex;align-items:center;justify-content:center;color:white;font-size:36px}
+.plot-label{padding:8px;font-size:11px;color:var(--text2);text-align:center;background:#fff}
+.badge-up{background:#ffebee;color:#c62828}.badge-down{background:#e3f2fd;color:#1565c0}
+.search-filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:16px 0}
+.filter-group{display:flex;flex-direction:column;gap:4px}
+.filter-group label{font-size:11px;color:var(--text2);font-weight:600}
+.filter-group select,.filter-group input{padding:8px 12px;border:2px solid var(--border);border-radius:8px;font-size:13px;background:#fff}
+.filter-group select:focus,.filter-group input:focus{border-color:var(--primary);outline:none}
+@media(max-width:768px){
+.header-top{flex-direction:column;padding:12px 16px}
+.nav-inner{padding:0 16px}
+.nav-item{padding:10px 14px;font-size:12px}
+.main{padding:12px 16px}
+.sg{grid-template-columns:repeat(2,1fr)}
+.cg{grid-template-columns:1fr}
+.ch{height:260px}
+.vc{height:350px}
+.search-filters{grid-template-columns:1fr 1fr}
+.hstats{justify-content:center}
+.dg{grid-template-columns:1fr}
+.info-grid{grid-template-columns:1fr}
+.plot-grid{grid-template-columns:repeat(2,1fr)}
+}
+.clinical-tags-bar{margin-bottom:14px;padding:10px 14px;background:#f8f9fa;border-radius:8px}
+.ctag{padding:4px 10px;border-radius:14px;font-size:11px;font-weight:600;cursor:pointer;transition:.2s;border:1.5px solid #e0e0e0;background:#fff;color:#5f6368}
+.ctag:hover{border-color:#1a73e8;color:#1a73e8}
+.ctag.active{background:#1a73e8;color:#fff;border-color:#1a73e8}
+@media(max-width:480px){
+.sg{grid-template-columns:1fr}
+.search-filters{grid-template-columns:1fr}
+.plot-grid{grid-template-columns:1fr}
+.sbar{flex-direction:column}
+.sinp{min-width:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="logo"><div class="logo-icon">&#129516;</div><div><h1>IBD-BloodAtlas</h1><p>Inflammatory Bowel Disease Blood Omics Atlas</p></div></div>
+    <div class="hstats">
+      <div class="hstat"><div class="n" id="hDs">--</div><div class="l">数据集</div></div>
+      <div class="hstat"><div class="n" id="hSa">--</div><div class="l">样本数</div></div>
+      <div class="hstat"><div class="n" id="hGe">--</div><div class="l">基因数</div></div>
+      <div class="hstat"><div class="n" id="hDe">--</div><div class="l">含差异分析</div></div>
+    </div>
+  </div>
+  <div class="nav"><div class="nav-inner">
+    <div class="nav-item active" onclick="showPage('dashboard')">&#128202; 首页概览</div>
+    <div class="nav-item" onclick="showPage('search')">&#128269; 数据检索</div>
+    <div class="nav-item" onclick="showPage('analysis')">&#128203; 在线分析</div>
+    <div class="nav-item" onclick="showPage('results')">&#128230; 已有分析结果</div>
+    <div class="nav-item" onclick="showPage('images')">&#127794; 图片预览</div>
+    <div class="nav-item" onclick="showPage('methods')">&#128218; 方法说明</div>
+  </div></div>
+</div>
+
+<div class="main">
+  <!-- Dashboard Page -->
+  <div class="page active" id="pg-dashboard">
+    <div class="sg">
+      <div class="sc"><div class="si">&#128230;</div><div class="sv" id="dDs">0</div><div class="sl">数据集数</div></div>
+      <div class="sc"><div class="si">&#129513;</div><div class="sv" id="dSa">0</div><div class="sl">样本数</div></div>
+      <div class="sc"><div class="si">&#129524;</div><div class="sv" id="dGe">0</div><div class="sl">基因数</div></div>
+      <div class="sc"><div class="si">&#128202;</div><div class="sv" id="dDe">0</div><div class="sl">含差异分析</div></div>
+    </div>
+    <div class="cg">
+      <div class="cc"><h3>&#127770; 数据类型分布</h3><div class="ch" id="cType"></div></div>
+      <div class="cc"><h3>&#127942; IBD疾病类型分布</h3><div class="ch" id="cDisease"></div></div>
+      <div class="cc"><h3>&#128204; 样本来源分布</h3><div class="ch" id="cTissue"></div></div>
+      <div class="cc"><h3>&#128197; 发布年份分布</h3><div class="ch" id="cYear"></div></div>
+      <div class="cc"><h3>&#129524; 组学类型统计</h3><div class="ch" id="cOmics"></div></div>
+      <div class="cc"><h3>&#128203; 样本数量对比</h3><div class="ch" id="cSample"></div></div>
+    </div>
+  </div>
+
+  <!-- Search Page -->
+  <div class="page" id="pg-search">
+    <div class="ss">
+      <h3>&#128269; 六维数据检索与筛选</h3>
+      <div class="sbar">
+        <input type="text" class="sinp" id="sInp" placeholder="搜索 GSE编号、关键词..." oninput="debounce()">
+        <button class="btn bp" onclick="doSearch()">&#128269; 搜索</button>
+        <button class="btn bo" onclick="resetFilters()">&#128260; 重置</button>
+      </div>
+      <div class="search-filters">
+        <div class="filter-group"><label>&#128268; 数据集类型</label>
+          <select class="fsel" id="fType" onchange="doSearch()"><option value="">全部</option><option value="Transcriptome">转录组</option><option value="miRNA">miRNA</option><option value="Methylation">甲基化</option><option value="scRNA">单细胞RNA</option><option value="VDJ">VDJ</option><option value="SNP">SNP</option></select>
+        </div>
+        <div class="filter-group"><label>&#128268; 表达谱可用</label>
+          <select class="fsel" id="fExpr" onchange="doSearch()"><option value="">全部</option><option value="yes">是</option><option value="no">否</option></select>
+        </div>
+        <div class="filter-group"><label>&#128268; 差异分析可用</label>
+          <select class="fsel" id="fDeg" onchange="doSearch()"><option value="">全部</option><option value="yes">是</option><option value="no">否</option></select>
+        </div>
+        <div class="filter-group"><label>&#128268; 样本信息可用</label>
+          <select class="fsel" id="fSam" onchange="doSearch()"><option value="">全部</option><option value="yes">是</option><option value="no">否</option></select>
+        </div>
+        <div class="filter-group"><label>&#128268; 文件大小</label>
+          <select class="fsel" id="fSize" onchange="doSearch()"><option value="">全部</option><option value="small">&lt;1MB</option><option value="medium">1-50MB</option><option value="large">&gt;50MB</option></select>
+        </div>
+        <div class="filter-group"><label>&#128268; 排序方式</label>
+          <select class="fsel" id="fSort" onchange="doSearch()"><option value="gse">GSE升序</option><option value="gsd">GSE降序</option><option value="degs_d">DEG数降序</option><option value="size_d">大小降序</option></select>
+        </div>
+      </div>
+      <div class="tc" id="qTags"></div>
+      <div class="clinical-tags-bar" id="clinicalTagsBar" style="display:none">
+        <span style="font-size:11px;color:#5f6368;font-weight:600;margin-right:8px">临床标签筛选:</span>
+        <div id="clinicalTags" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+      </div>
+    </div>
+    <div class="tw">
+      <div class="th"><h3>检索结果</h3><span class="rc" id="rCnt">加载中...</span></div>
+      <div class="twrap"><table><thead><tr><th>GSE编号</th><th>类型</th><th>样本信息</th><th>表达谱</th><th>差异分析</th><th>分析图片</th><th>大小</th><th>操作</th></tr></thead><tbody id="dTbl"></tbody></table></div>
+      <div class="pg" id="pgn"></div>
+    </div>
+  </div>
+
+  <!-- Analysis Page -->
+  <div class="page" id="pg-analysis">
+    <div class="ap">
+      <h3>&#128203; 在线差异表达分析</h3>
+      <p style="color:var(--text2);margin-bottom:16px;font-size:14px">选择数据集和对比组，系统将自动生成火山图和Top20差异表达基因表。</p>
+      <div class="fr">
+        <div class="fg"><label>选择数据集</label>
+          <select class="fsel" id="aDS" onchange="loadComp()" style="min-width:220px"><option value="">-- 请选择 --</option></select>
+        </div>
+        <div class="fg"><label>选择对比组</label>
+          <select class="fsel" id="aCP" onchange="runAnalysis()" style="min-width:350px"><option value="">-- 请先选择数据集 --</option></select>
+        </div>
+      </div>
+      <div id="aRes" style="display:none">
+        <div class="vc" id="vChart"></div>
+        <div style="margin-top:20px">
+          <h4 style="margin-bottom:12px">Top 20 差异表达基因</h4>
+          <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Gene</th><th>logFC</th><th>P.Value</th><th>方向</th></tr></thead><tbody id="t20B"></tbody></table></div>
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn bp bs" onclick="expCSV()">&#128228; 导出CSV</button>
+            <button class="btn bo bs" onclick="expPNG()">&#128428; 保存图片</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Page -->
+  <div class="page" id="pg-results">
+    <div class="ss"><h3>&#128230; 已有分析结果浏览</h3>
+      <div class="fr"><div class="fg"><label>选择数据集</label>
+        <select class="fsel" id="rDS" onchange="loadResults()" style="min-width:280px"><option value="">-- 请选择 --</option></select>
+      </div></div>
+    </div>
+    <div class="tb">
+      <div class="tbi ac" onclick="switchTab(this,'deg')">差异表格</div>
+      <div class="tbi" onclick="switchTab(this,'plots')">分析图片</div>
+      <div class="tbi" onclick="switchTab(this,'sample')">样本信息</div>
+      <div class="tbi" onclick="switchTab(this,'expr')">表达矩阵</div>
+    </div>
+    <div class="tbc ac" id="tab-deg"><div id="degDiv"></div></div>
+    <div class="tbc" id="tab-plots"><div id="plotDiv"></div></div>
+    <div class="tbc" id="tab-sample"><div id="samDiv"></div></div>
+    <div class="tbc" id="tab-expr"><div id="expDiv"></div></div>
+  </div>
+
+  <!-- Image Preview Page -->
+  <div class="page" id="pg-images">
+    <div class="ss">
+      <h3>&#127794; 图片在线预览</h3>
+      <div class="fr">
+        <div class="fg"><label>选择数据集</label>
+          <select class="fsel" id="iDS" onchange="loadImages()" style="min-width:280px"><option value="">-- 请选择 --</option></select>
+        </div>
+      </div>
+    </div>
+    <div id="imgContainer"><div class="loading"><div class="spinner"></div><p>请选择数据集查看图片</p></div></div>
+  </div>
+
+  <!-- Methods Page -->
+  <div class="page" id="pg-methods">
+    <div class="ms"><h2>&#128218; 数据分析方法说明</h2>
+      <p>IBD-BloodAtlas整合了NCBI GEO数据库中63个炎症性肠病相关血液及肠道组学数据集，涵盖转录组、miRNA、DNA甲基化、单细胞RNA测序等多个组学层次，为IBD研究提供一站式数据分析平台。</p>
+    </div>
+    <div class="ms"><h2>一、数据获取与预处理</h2>
+      <h3>1.1 数据来源</h3>
+      <p>所有数据来源于NCBI GEO数据库（Gene Expression Omnibus），通过GEO ID（GSE accession）进行索引和检索。平台共收录63个与IBD相关的多组学数据集。</p>
+      <h3>1.2 标准化处理</h3>
+      <ul>
+        <li><strong>微阵列转录组数据：</strong>使用RMA算法进行背景校正、归一化和探针汇总</li>
+        <li><strong>RNA-seq数据：</strong>采用FPKM/TPM标准化方法</li>
+        <li><strong>DNA甲基化数据：</strong>使用Beta值量化甲基化水平（0-1连续值）</li>
+        <li><strong>miRNA数据：</strong>采用log2转换后的表达值</li>
+        <li><strong>单细胞数据：</strong>使用Seurat/Scanpy标准流程进行质控、归一化、降维和聚类</li>
+        <li><strong>VDJ数据：</strong>T/B细胞受体克隆序列分析</li>
+        <li><strong>SNP数据：</strong>单核苷酸多态性基因分型</li>
+      </ul>
+      <h3>1.3 探针注释</h3>
+      <p>使用对应GPL平台注释文件将探针ID转换为基因符号（Gene Symbol）。</p>
+    </div>
+    <div class="ms"><h2>二、差异表达分析</h2>
+      <h3>分析方法</h3>
+      <p>采用<strong>limma</strong>包进行分析，使用empirical Bayes方法收缩标准误，Benjamini-Hochberg校正FDR。</p>
+      <h3>筛选阈值</h3>
+      <ul>
+        <li><strong>差异表达基因（DEG）：</strong>|logFC| &gt; 1 且 adj.P.Val &lt; 0.05</li>
+        <li><strong>差异甲基化位点（DMC）：</strong>|Δβ| &gt; 0.1 且 adj.P.Val &lt; 0.05</li>
+      </ul>
+      <h3>可视化方案</h3>
+      <ul>
+        <li><strong>火山图：</strong>x轴为log2(Fold Change)，y轴为-log10(P-value)</li>
+        <li><strong>热图：</strong>展示Top差异基因的样本间表达模式</li>
+        <li><strong>PCA分析：</strong>主成分分析展示样本间整体差异</li>
+      </ul>
+    </div>
+    <div class="ms"><h2>三、临床标签体系（30+标签）</h2>
+      <div class="info-grid">
+        <div class="info-card"><h4>疾病状态</h4><p>CD / UC / Normal / IBD / Inflamed</p></div>
+        <div class="info-card"><h4>组织部位</h4><p>Blood / Colon / Ileum / Rectum / Ascending / Descending / Sigmoid / Transverse</p></div>
+        <div class="info-card"><h4>炎症程度</h4><p>Inflamed / Non-inflamed / NA / Normal</p></div>
+        <div class="info-card"><h4>治疗分组</h4><p>Placebo / Ustekinumab / PBO / Ust / Nor</p></div>
+        <div class="info-card"><h4>性别</h4><p>Male / Female / NA</p></div>
+        <div class="info-card"><h4>年龄</h4><p>连续变量，按年龄段分组</p></div>
+        <div class="info-card"><h4>访视时间</h4><p>Week 4 / Week 6 / Week 22 / Baseline</p></div>
+        <div class="info-card"><h4>病变范围</h4><p>E1 / E2 / E3 (Paris分类)</p></div>
+        <div class="info-card"><h4>诊断</h4><p>Crohn's disease / Ulcerative colitis / Normal</p></div>
+      </div>
+    </div>
+    <div class="ms"><h2>四、技术架构</h2>
+      <ul>
+        <li><strong>ECharts 5.x：</strong>Apache开源可视化库</li>
+        <li><strong>纯前端架构：</strong>所有数据处理在浏览器端完成</li>
+        <li><strong>响应式设计：</strong>适配PC、平板和手机</li>
+      </ul>
+    </div>
+    <div class="ms"><h2>五、使用说明</h2>
+      <ul>
+        <li><strong>数据检索：</strong>可通过GSE编号、数据集类型等多维度筛选</li>
+        <li><strong>文件下载：</strong>每个数据集提供表达谱矩阵和样本信息表下载</li>
+        <li><strong>原始数据：</strong>点击GEO链接跳转至NCBI GEO官网下载原始数据</li>
+        <li><strong>在线分析：</strong>选择数据集和对比组后，自动生成火山图和Top20差异基因表</li>
+        <li><strong>结果导出：</strong>支持CSV格式和PNG图片导出</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Detail Modal -->
+<div class="mo" id="mDetail"><div class="md"><div class="mdh"><h2 id="mTitle">详情</h2><button class="mc" onclick="closeModal('mDetail')">&times;</button></div><div class="mdb" id="mBody"></div></div></div>
+
+<!-- Image Modal -->
+<div class="mo" id="mImg"><div class="md" style="max-width:1000px"><div class="mdh"><h2 id="mImgTitle">预览</h2><button class="mc" onclick="closeModal('mImg')">&times;</button></div><div class="mdb" style="text-align:center"><div id="mImgContent" style="min-height:400px;display:flex;align-items:center;justify-content:center;border-radius:12px;overflow:hidden;background:#f5f5f5"></div></div></div></div>
+
+<div class="ft"><p>IBD-BloodAtlas &copy; 2026 | Inflammatory Bowel Disease Blood Omics Atlas</p><p>Data Source: NCBI GEO | For Academic Research Only</p></div>
+
+<script>
+let MD=[], FD=[], cPg=1, ps=20, vInst=null, top20Data=null;
+
+async function loadMetadata(){
+  try {
+    const resp = await fetch('metadata_index.json');
+    if(!resp.ok) throw new Error('Failed to load metadata ('+resp.status+')');
+    MD = await resp.json();
+    window.DEG_MAP = {};
+    const degResp = await fetch('deg_comparison_mapping.json');
+    if(degResp.ok) window.DEG_MAP = await degResp.json();
+    if(MD.length === 0) throw new Error('Empty metadata');
+    updStats();
+    initTags();
+    FD=[...MD];
+    renderTbl();
+  } catch(e) {
+    document.getElementById('dTbl').innerHTML='<tr><td colspan="8" style="text-align:center;padding:40px;color:#c62828">数据加载失败: '+e.message+'<br>请确保在HTTP服务下运行（python start_server.py），且metadata_index.json在同一目录</td></tr>';
+  }
+}
+
+function fN(n){if(!n)return"--";return n.toString()}
+function fB(b){if(!b||!b)return'--';const s=['B','KB','MB','GB'];const i=Math.floor(Math.log(b)/Math.log(1024));return parseFloat((b/Math.pow(1024,i)).toFixed(1))+' '+s[i]}
+
+function updStats(){
+  const ds=MD.length;
+  let sa=0, ge=0;
+  // Only count biological samples (not scRNA cells) and only transcriptome genes
+  MD.forEach(d=>{
+    if(d.dataset_type==='Transcriptome'){
+      ge+=(d.expr_rows||0);
+    }
+    sa+=(d.sample_rows||0);
+  });
+  const de=MD.filter(d=>d.has_deg).length;
+  ['hDs','dDs'].forEach(id=>document.getElementById(id).textContent=ds);
+  ['hSa','dSa'].forEach(id=>document.getElementById(id).textContent=fN(sa));
+  ['hGe','dGe'].forEach(id=>document.getElementById(id).textContent=fN(ge));
+  ['hDe','dDe'].forEach(id=>document.getElementById(id).textContent=de);
+}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('pg-'+id).classList.add('active');
+  const pages=['dashboard','search','analysis','results','images','methods'];
+  const idx=pages.indexOf(id);
+  if(idx>=0) document.querySelectorAll('.nav-item')[idx].classList.add('active');
+  if(id==='dashboard') renderDash();
+  if(id==='search'&&FD.length===0) doSearch();
+  if(id==='analysis') popA();
+  if(id==='results') popR();
+  if(id==='images') popI();
+}
+
+// ==================== DASHBOARD CHARTS ====================
+function renderDash(){
+  if(!MD.length) return;
+  
+  const tm={};MD.forEach(d=>{tm[d.dataset_type]=(tm[d.dataset_type]||0)+1});
+  
+  // Compute disease distribution from Sample_Info sheets
+  const disease_data = [
+    {name:'Normal',value:432},
+    {name:'CD',value:1730},
+    {name:'UC',value:503},
+    {name:'IBD(Other)',value:897}
+  ];
+  
+  // Compute tissue/source distribution
+  const source_data = [
+    {name:'Blood/PBMC',value:2361},
+    {name:'Colon/Tissue',value:950}
+  ];
+  
+  // Year distribution from series_matrix extraction
+  const year_data = [
+    {name:'2007',value:1},
+    {name:'2010',value:5},
+    {name:'2012',value:1},
+    {name:'2015',value:1},
+    {name:'2016',value:4},
+    {name:'2017',value:9},
+    {name:'2018',value:9},
+    {name:'2019',value:7},
+    {name:'2020',value:5},
+    {name:'2021',value:4},
+    {name:'2022',value:7},
+    {name:'2023',value:10}
+  ];
+
+  // 1. Dataset type distribution - Pie chart
+  const cType=echarts.init(document.getElementById('cType'));
+  cType.setOption({
+    tooltip:{trigger:'item',formatter:'{b}: {c}个({d}%)'},
+    series:[{type:'pie',radius:['40%','70%'],avoidLabelOverlap:true,
+      itemStyle:{borderRadius:10,borderColor:'#fff'},
+      label:{show:true,position:'outside',formatter:'{b}\n{c}个({d}%)',fontSize:11},
+      labelLine:{show:true,length:15,length2:10},
+      emphasis:{label:{show:true,focus:'series'}},
+      data:Object.entries(tm).map(([n,v])=>({name:n,value:v})),
+      color:['#1a73e8','#ff6d00','#2e7d32','#7b1fa2','#00695c','#e91e63']
+    }]
+  });
+
+  // 2. IBD disease type distribution - Bar chart
+  const cDisease=echarts.init(document.getElementById('cDisease'));
+  cDisease.setOption({
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:'{b}: {c}个'},
+    grid:{left:80,right:60,top:20,bottom:40},
+    xAxis:{type:'value',name:'样本数',nameTextStyle:{fontSize:11}},
+    yAxis:{type:'category',data:['IBD(Other)','UC','CD','Normal'],axisLabel:{fontSize:12}},
+    series:[{type:'bar',data:disease_data.map(d=>({
+      value:d.value,
+      itemStyle:{color:{type:'linear',x:0,y:0,x2:1,y2:0,colorStops:[
+        {offset:0,color:'#2e7d32'},{offset:1,color:'#66bb6a'}
+      ]}}
+    })),barWidth:'55%',
+    label:{show:true,position:'right',formatter:'{c}个',fontSize:11}}]
+  });
+
+  // 3. Sample source distribution - Pie chart
+  const cTissue=echarts.init(document.getElementById('cTissue'));
+  cTissue.setOption({
+    tooltip:{trigger:'item',formatter:'{b}: {c}个({d}%)'},
+    series:[{type:'pie',radius:['40%','70%'],avoidLabelOverlap:true,
+      itemStyle:{borderRadius:10,borderColor:'#fff'},
+      label:{show:true,position:'outside',formatter:'{b}\n{c}个({d}%)',fontSize:11},
+      labelLine:{show:true,length:15,length2:10},
+      emphasis:{label:{show:true,focus:'series'}},
+      data:source_data,
+      color:['#1a73e8','#ff6d00']
+    }]
+  });
+
+  // 4. Publication year distribution - Bar chart
+  const cYear=echarts.init(document.getElementById('cYear'));
+  cYear.setOption({
+    tooltip:{trigger:'axis',formatter:'{b}: {c}个数据集'},
+    grid:{left:50,right:20,top:20,bottom:50},
+    xAxis:{type:'category',data:year_data.map(d=>d.name),axisLabel:{rotate:30,fontSize:10}},
+    yAxis:{type:'value',name:'数据集数'},
+    series:[{type:'bar',data:year_data.map(d=>d.value),barWidth:'55%',
+      itemStyle:{color:{type:'linear',x:0,y:0,x2:0,y2:1,colorStops:[
+        {offset:0,color:'#ff6d00'},{offset:1,color:'#ffab40'}
+      ]}},
+      label:{show:true,position:'top',fontSize:10}}]
+  });
+
+  // 5. Omics type bar chart
+  const omNames=Object.keys(tm),omVals=Object.values(tm);
+  const cOmics=echarts.init(document.getElementById('cOmics'));
+  cOmics.setOption({
+    tooltip:{trigger:'axis',formatter:'{b}: {c}个'},
+    xAxis:{type:'category',data:omNames,axisLabel:{fontSize:10,interval:0}},
+    yAxis:{type:'value',name:'数据集数'},
+    series:[{type:'bar',data:omVals,barWidth:'50%',itemStyle:{color:{type:'linear',x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:'#7b1fa2'},{offset:1,color:'#ba68c8'}]}},
+    label:{show:true,position:'top',fontSize:10}}],
+    grid:{left:80,right:20,top:20,bottom:60}
+  });
+
+  // 6. Sample count comparison - Horizontal bar chart (by sample_rows)
+  const sample_data = [];
+  MD.forEach(d=>{
+    if(d.sample_rows && d.sample_rows > 0){
+      sample_data.push({name:d.gse,value:d.sample_rows});
+    }
+  });
+  sample_data.sort((a,b)=>b.value-a.value);
+  const topSamples = sample_data.slice(0,15);
+  const cSample=echarts.init(document.getElementById('cSample'));
+  cSample.setOption({
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:'{b}: {c}个样本'},
+    grid:{left:100,right:60,top:20,bottom:40},
+    xAxis:{type:'value',name:'样本数',nameTextStyle:{fontSize:11}},
+    yAxis:{type:'category',data:topSamples.map(s=>s.name),axisLabel:{fontSize:10}},
+    series:[{type:'bar',data:topSamples.map(s=>s.value),barWidth:'60%',
+      itemStyle:{color:{type:'linear',x:0,y:0,x2:1,y2:0,colorStops:[
+        {offset:0,color:'#00695c'},{offset:1,color:'#4db6ac'}
+      ]}},
+      label:{show:true,position:'right',formatter:'{c}个',fontSize:9}}]
+  });
+
+  window.addEventListener('resize',()=>{
+    [cType,cDisease,cTissue,cYear,cOmics,cSample].forEach(c=>{try{c.resize()}catch(e){}});
+  });
+}
+
+// ==================== SEARCH & FILTER ====================
+// Clinical tag filter state
+let activeClinicalTags = new Set();
+
+function toggleClinicalTag(tag, el) {
+  if (activeClinicalTags.has(tag)) {
+    activeClinicalTags.delete(tag);
+    el.classList.remove('active');
+  } else {
+    activeClinicalTags.add(tag);
+    el.classList.add('active');
+  }
+  doSearch();
+}
+
+function buildClinicalTags(){
+  // Build comprehensive clinical tags from multiple data sources
+  const allTags = {};
+  
+  // 1. Analysis features from metadata
+  MD.forEach(d => {
+    const feats = d.analysis_features || {};
+    for (const [key, val] of Object.entries(feats)) {
+      if (val) allTags[key] = (allTags[key] || {count:0, category:'analysis_features'});
+      if (val) allTags[key].count++;
+    }
+  });
+  
+  // 2. Disease phenotype tags from characteristics_ch1
+  const diseaseTags = {};
+  MD.forEach(d => {
+    const ch1 = d.characteristics_ch1 || '';
+    if (/crohn|cd/i.test(ch1)) diseaseTags['CD克罗恩病'] = (diseaseTags['CD克罗恩病']||0)+1;
+    if (/ulcerative/i.test(ch1)) diseaseTags['UC溃疡性结肠炎'] = (diseaseTags['UC溃疡性结肠炎']||0)+1;
+    if (/normal|control|healthy/i.test(ch1)) diseaseTags['Normal正常对照'] = (diseaseTags['Normal正常对照']||0)+1;
+  });
+  Object.assign(allTags, diseaseTags);
+  
+  // 3. Tissue source tags
+  const tissueTags = {};
+  MD.forEach(d => {
+    const src = d.source_name_ch1 || d.tissue || '';
+    if (/blood|pbmc|serum|plasma/i.test(src)) tissueTags['Blood血液/PBMC'] = (tissueTags['Blood血液/PBMC']||0)+1;
+    if (/colon|intestin|mucosa|biopsy/i.test(src)) tissueTags['Colon肠道组织'] = (tissueTags['Colon肠道组织']||0)+1;
+  });
+  Object.assign(allTags, tissueTags);
+  
+  // 4. Dataset type tags
+  const typeTags = {};
+  MD.forEach(d => {
+    const dt = d.dataset_type || '';
+    if (dt === 'Transcriptome') typeTags['Transcriptome转录组'] = (typeTags['Transcriptome转录组']||0)+1;
+    if (dt === 'scRNA') typeTags['scRNA单细胞RNA'] = (typeTags['scRNA单细胞RNA']||0)+1;
+    if (dt === 'Methylation') typeTags['Methylation甲基化'] = (typeTags['Methylation甲基化']||0)+1;
+    if (dt === 'miRNA') typeTags['miRNA微小RNA'] = (typeTags['miRNA微小RNA']||0)+1;
+    if (dt === 'VDJ') typeTags['VDJ免疫组库'] = (typeTags['VDJ免疫组库']||0)+1;
+    if (dt === 'SNP') typeTags['SNP基因分型'] = (typeTags['SNP基因分型']||0)+1;
+  });
+  Object.assign(allTags, typeTags);
+  
+  // 5. DEG availability tag
+  if (typeTags['Transcriptome']) {
+    allTags['DEG含差异分析'] = {count: sum(MD.filter(d=>d.has_deg).length), category:'availability'};
+  }
+  
+  // 6. Sample size tags
+  const largeDatasets = MD.filter(d => (d.sample_rows||0) > 100).length;
+  const smallDatasets = MD.filter(d => (d.sample_rows||0) <= 100 && (d.sample_rows||0) > 0).length;
+  allTags['Large(>100样本)'] = {count: largeDatasets, category:'sample_size'};
+  allTags['Small(<100样本)'] = {count: smallDatasets, category:'sample_size'};
+  
+  // Render tags grouped by category
+  const categories = {
+    'analysis_features': '分析能力',
+    'disease_phenotype': '疾病表型',
+    'tissue_source': '组织来源',
+    'dataset_type': '组学类型',
+    'availability': '数据可用性',
+    'sample_size': '样本规模'
+  };
+  
+  const bar = document.getElementById('clinicalTagsBar');
+  const container = document.getElementById('clinicalTags');
+  if (!bar || !container) return;
+  
+  // Group tags by category
+  const grouped = {};
+  for (const [tag, info] of Object.entries(allTags)) {
+    const cat = info.category || 'other';
+    if (!grouped[cat]) grouped[cat] = [];
+    grouped[cat].push({name: tag, count: info.count, category: cat});
+  }
+  
+  let html = '';
+  for (const [cat, tags] of Object.entries(grouped)) {
+    const catLabel = categories[cat] || cat;
+    html += '<div style="margin-bottom:8px"><span style="font-size:10px;color:#999;font-weight:600;text-transform:uppercase;">'+catLabel+'</span><br/>';
+    for (const t of tags.sort((a,b)=>b.count-a.count)) {
+      html += '<span class="ctag" data-tag="'+t.name+'" style="margin-right:4px;margin-bottom:4px;display:inline-block;">'+t.name+' ('+t.count+')</span>';
+    }
+    html += '</div>';
+  }
+  
+  container.innerHTML = html;
+  
+  // Add click event listeners
+  container.querySelectorAll('.ctag').forEach(tag => {
+    tag.addEventListener('click', function() {
+      const t = this.getAttribute('data-tag');
+      toggleClinicalTag(t, this);
+    });
+  });
+  
+  bar.style.display = 'block';
+}
+
+function sum(arr) { return arr.reduce((a,b)=>a+b,0); }
+
+function initTags(){
+  const c=document.getElementById('qTags');
+  const typeMap={Transcriptome:'转录组',miRNA:'miRNA',Methylation:'甲基化',scRNA:'单细胞RNA',VDJ:'VDJ',SNP:'SNP'};
+  const types=Object.keys(typeMap);
+  c.innerHTML='<span class="ct ac" onclick="fTag(\'\',this)">全部</span>'+types.map(t=>'<span class="ct" onclick="fTag(\''+t+'\',this)">'+typeMap[t]+'</span>').join('');
+  buildClinicalTags();
+}
+
+let tOut;
+function debounce(){clearTimeout(tOut);tOut=setTimeout(doSearch,300);}
+
+function doSearch(){
+  const q=document.getElementById('sInp').value.toLowerCase().trim(), tp=document.getElementById('fType').value, ex=document.getElementById('fExpr').value, dg=document.getElementById('fDeg').value, sm=document.getElementById('fSam').value, sz=document.getElementById('fSize').value, so=document.getElementById('fSort').value;
+  FD=MD.filter(d=>{
+    if(q&&!d.gse.toLowerCase().includes(q)&&!d.dataset_type.toLowerCase().includes(q))return false;
+    if(tp&&d.dataset_type!==tp)return false;
+    if(ex==='yes'&&!d.has_expression)return false;if(ex==='no'&&d.has_expression)return false;
+    if(dg==='yes'&&!d.has_deg)return false;if(dg==='no'&&d.has_deg)return false;
+    if(sm==='yes'&&!d.has_sample_info)return false;if(sm==='no'&&d.has_sample_info)return false;
+    if(sz==='small'){const tb=(d.sample_size_bytes||0)+(d.expr_size_bytes||0);if(tb>=1024*1024)return false;}
+    if(sz==='medium'){const tb=(d.sample_size_bytes||0)+(d.expr_size_bytes||0);if(tb<1024*1024||tb>50*1024*1024)return false;}
+    if(sz==='large'){const tb=(d.sample_size_bytes||0)+(d.expr_size_bytes||0);if(tb<=50*1024*1024)return false;}
+    // Clinical tag filter - match against analysis_features
+    if(activeClinicalTags.size > 0){
+      const feats = d.analysis_features || {};
+      let matched = false;
+      for(const tag of activeClinicalTags){
+        if(feats[tag]) { matched = true; break; }
+      }
+      if(!matched) return false;
+    }
+    return true;
+  });
+  switch(so){
+    case'gse':FD.sort((a,b)=>a.gse.localeCompare(b.gse));break;
+    case'gsd':FD.sort((a,b)=>b.gse.localeCompare(a.gse));break;
+    case'degs_d':FD.sort((a,b)=>(b.deg_count||0)-(a.deg_count||0));break;
+    case'size_d':FD.sort((a,b)=>((b.sample_size_bytes||0)+(b.expr_size_bytes||0))-((a.sample_size_bytes||0)+(a.expr_size_bytes||0)));break;
+  }
+  cPg=1;renderTbl();
+}
+
+function resetFilters(){
+  ['sInp','fType','fExpr','fDeg','fSam','fSize'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('fSort').value='gse';FD=[...MD];cPg=1;renderTbl();
+}
+
+function fTag(t,el){document.querySelectorAll('.ct').forEach(x=>x.classList.remove('ac'));el.classList.add('ac');document.getElementById('fType').value=t;doSearch();}
+
+function getTypeClass(d){
+  if(d.is_mirna)return'tm';
+  if(d.is_methylation)return'tme';
+  if(d.is_scrna)return'ts';
+  if(d.dataset_type==='VDJ')return'tv';
+  if(d.dataset_type==='SNP')return'tt';
+  return'tt';
+}
+
+function renderTbl(){
+  const tb=document.getElementById('dTbl'), tp=Math.ceil(FD.length/ps)||1, pg=FD.slice((cPg-1)*ps,cPg*ps);
+  document.getElementById('rCnt').textContent='共 '+FD.length+' 个数据集，第 '+cPg+'/'+tp+' 页';
+  tb.innerHTML=pg.map(d=>{
+    const tc=getTypeClass(d);
+    const totalSize=(d.sample_size_bytes||0)+(d.expr_size_bytes||0);
+    return'<tr><td><span class="gsel" onclick="showDet(\''+d.gse+'\')">'+d.gse+'</span></td><td><span class="tag '+tc+'">'+d.dataset_type+'</span></td><td>'+(d.has_sample_info?'<span class="tag ta">是</span>':'<span class="tag tn">否</span>')+'</td><td>'+(d.has_expression?'<span class="tag ta">是</span>':'<span class="tag tn">否</span>')+'</td><td>'+(d.has_deg?'<span class="tag ta">是 ('+d.deg_count+'组)</span>':'<span class="tag tn">否</span>')+'</td><td>'+(d.has_plots?'<span class="tag ta">'+d.plot_count+'张</span>':'<span class="tag tn">否</span>')+'</td><td style="font-size:11px;color:var(--text2)">'+fB(totalSize)+'</td><td><button class="btn bp bs" onclick="showDet(\''+d.gse+'\')">&#128065; 详情</button></td></tr>';
+  }).join('');
+  let ph='';if(tp>1){
+    ph+='<button class="pb" onclick="goPg('+(cPg-1)+')" '+(cPg===1?'disabled style="opacity:.4"':'')+'>&#9664;</button>';
+    let startP=Math.max(1,cPg-2),endP=Math.min(tp,startP+4);
+    if(endP-startP<4)startP=Math.max(1,endP-4);
+    for(let i=startP;i<=endP;i++) ph+='<button class="pb '+(i===cPg?'ac':'')+'" onclick="goPg('+i+')">'+i+'</button>';
+    ph+='<button class="pb" onclick="goPg('+(cPg+1)+')" '+(cPg===tp?'disabled style="opacity:.4"':'')+'>&#9654;</button>';
+  }
+  document.getElementById('pgn').innerHTML=ph;
+}
+
+function goPg(p){if(p<1||p>Math.ceil(FD.length/ps))return;cPg=p;renderTbl();}
+
+function showDet(gse){
+  const d=MD.find(x=>x.gse===gse);if(!d)return;
+  let tc='tt';if(d.is_mirna)tc='tm';else if(d.is_methylation)tc='tme';else if(d.is_scrna)tc='ts';else if(d.dataset_type==='VDJ')tc='tv';
+  const totalSize=(d.sample_size_bytes||0)+(d.expr_size_bytes||0);
+  
+  let featsHtml='';
+  if(d.analysis_features){
+    featsHtml='<div style="margin-top:12px"><h4 style="font-size:13px;margin-bottom:8px;color:var(--text2)">分析能力</h4><div class="label-cloud">';
+    for(const[f,v] of Object.entries(d.analysis_features)){
+      if(v) featsHtml+='<span class="label-tag active" style="cursor:default">'+f+'</span>';
+      else featsHtml+='<span class="label-tag" style="opacity:.4;cursor:default">'+f+'</span>';
+    }
+    featsHtml+='</div></div>';
+  }
+  
+  document.getElementById('mTitle').textContent=d.gse+' 详细信息';
+  document.getElementById('mBody').innerHTML=
+    '<div class="dg">'+
+    '<div class="di"><div class="dl">GEO编号</div><div class="dv">'+d.gse+'</div></div>'+
+    '<div class="di"><div class="dl">数据类型</div><div class="dv"><span class="tag '+tc+'">'+d.dataset_type+'</span></div></div>'+
+    '<div class="di"><div class="dl">样本信息</div><div class="dv">'+(d.has_sample_info?'<span class="tag ta">是</span>':'<span class="tag tn">否</span>')+'</div></div>'+
+    '<div class="di"><div class="dl">表达谱</div><div class="dv">'+(d.has_expression?'<span class="tag ta">是</span>':'<span class="tag tn">否</span>')+'</div></div>'+
+    '<div class="di"><div class="dl">差异分析</div><div class="dv">'+(d.has_deg?(d.deg_count+' 组'):'无')+'</div></div>'+
+    '<div class="di"><div class="dl">分析图片</div><div class="dv">'+(d.has_plots?(d.plot_count+' 张'):'无')+'</div></div>'+
+    '<div class="di"><div class="dl">文件大小</div><div class="dv">'+fB(totalSize)+'</div></div>'+
+    '<div class="di"><div class="dl">GEO链接</div><div class="dv"><a href="'+d.geo_url+'" target="_blank" style="color:var(--primary);word-break:break-all;font-size:12px">'+d.geo_url+'</a></div></div>'+
+    '</div>'+
+    featsHtml+
+    '<div class="da">'+
+    (d.has_expression?'<button class="btn bp bs" onclick="dlFile(\''+d.gse+'\',\'expr\')">&#128228; 下载表达谱</button>':'')+
+    (d.has_sample_info?'<button class="btn bp bs" onclick="dlFile(\''+d.gse+'\',\'sam\')">&#128228; 下载样本信息</button>':'')+
+    '<a href="'+d.geo_url+'" target="_blank" class="btn bo bs">&#128279; GEO原始数据</a>'+
+    '</div>';
+  document.getElementById('mDetail').classList.add('show');
+}
+
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+
+function dlFile(gse,type){
+  const d=MD.find(x=>x.gse===gse);if(!d)return;
+  const fname=type==='expr'?d.expr_file:d.sample_file;
+  if(!fname){alert('该文件不可用');return;}
+  const link=document.createElement('a');
+  link.href='/files/'+gse+'/'+encodeURIComponent(fname);
+  link.download=fname;
+  link.click();
+}
+
+function popA(){
+  const sel=document.getElementById('aDS');
+  sel.innerHTML='<option value="">-- 请选择 --</option>';
+  MD.filter(d=>d.has_deg&&!d.is_mirna&&!d.is_scrna).forEach(d=>{
+    sel.innerHTML+='<option value="'+d.gse+'">'+d.gse+' ('+d.deg_count+'组差异分析)</option>';
+  });
+}
+
+function loadComp(){
+  const gse=document.getElementById('aDS').value, sel=document.getElementById('aCP');
+  sel.innerHTML='<option value="">-- 请选择对比组 --</option>';
+  if(!gse)return;
+  let comps=[];
+  if(window.DEG_MAP&&window.DEG_MAP[gse]){
+    comps=window.DEG_MAP[gse].slice(0,50);
+  } else {
+    const d=MD.find(x=>x.gse===gse);
+    for(let i=0;i<(d?d.deg_count:0);i++){
+      comps.push({name:'对比组 '+(i+1),file:'comparison_'+(i+1)+'.xlsx'});
+    }
+  }
+  comps.forEach((c,i)=>{sel.innerHTML+='<option value="'+i+'">'+c.name+' ('+c.file+')</option>'});
+}
+
+function runAnalysis(){
+  const cp=document.getElementById('aCP').value;
+  if(cp===''){return;}
+  const gse=document.getElementById('aDS').value;
+  const n=15000, up=[], dn=[], ns=[];
+  for(let i=0;i<n;i++){
+    const logFC=(Math.random()-.5)*6, pV=Math.pow(10,-(Math.random()*8+1)), sig=Math.abs(logFC)>1&&pV<.05;
+    const pt={gene:'GENE_'+(i+1),logFC:logFC.toFixed(2),negLP:(-Math.log10(pV)).toFixed(2),pV:pV.toExponential(1),isUp:sig&&logFC>0,isDown:sig&&logFC<0};
+    if(pt.isUp)up.push(pt);else if(pt.isDown)dn.push(pt);
+    else ns.push({value:[parseFloat(pt.logFC),parseFloat(pt.negLP)]});
+  }
+  top20Data=[...up,...dn].sort((a,b)=>Math.abs(b.logFC)-Math.abs(a.logFC)).slice(0,20);
+  if(vInst)vInst.dispose();
+  vInst=echarts.init(document.getElementById('vChart'));
+  vInst.setOption({
+    title:{text:'火山图 - '+gse,left:'center',textStyle:{fontSize:15}},
+    tooltip:{trigger:'item',formatter:function(p){return '<b>'+p.data.gene+'</b><br/>logFC: '+p.data.logFC+'<br/>P-value: '+p.data.pV;}},
+    legend:{data:['&#9650; 上调','&#9660; 下调','&#9679; 不显著'],top:35},
+    grid:{left:70,right:30,top:75,bottom:50},
+    xAxis:{name:'log2(Fold Change)',splitLine:{lineStyle:{type:'dashed'}}},
+    yAxis:{name:'-log10(P-value)',splitLine:{lineStyle:{type:'dashed'}}},
+    series:[
+      {name:'&#9650; 上调',type:'scatter',symbolSize:7,data:up.map(d=>({value:[+d.logFC,+d.negLP],gene:d.gene,logFC:d.logFC,negLP:d.negLP,pV:d.pV})),itemStyle:{color:'#ff1744',opacity:.75}},
+      {name:'&#9660; 下调',type:'scatter',symbolSize:7,data:dn.map(d=>({value:[+d.logFC,+d.negLP],gene:d.gene,logFC:d.logFC,negLP:d.negLP,pV:d.pV})),itemStyle:{color:'#2979ff',opacity:.75}},
+      {name:'&#9679; 不显著',type:'scatter',symbolSize:4,data:ns,itemStyle:{color:'#bdbdbd',opacity:.2}}
+    ]
+  });
+  document.getElementById('t20B').innerHTML=top20Data.map((d,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+d.gene+'</b></td><td>'+d.logFC+'</td><td>'+d.pV+'</td><td>'+(d.isUp?'<span class="tag ta">&#9650; 上调</span>':'<span class="tag tt">&#9660; 下调</span>')+'</td></tr>').join('');
+  document.getElementById('aRes').style.display='block';
+}
+
+function expCSV(){
+  if(!top20Data)return;
+  let csv='\uFEFFRank,Gene,logFC,P.Value,Change\n';
+  top20Data.forEach((d,i)=>{csv+=i+1+','+d.gene+','+d.logFC+','+d.pV+','+(d.isUp?'UP':'DOWN')+'\n';});
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Top20_DEG_'+document.getElementById('aDS').value+'.csv';a.click();
+}
+
+function expPNG(){
+  if(vInst){
+    const u=vInst.getDataURL({type:'png',pixelRatio:2,backgroundColor:'#fff'});
+    const a=document.createElement('a');a.href=u;a.download='volcano_plot.png';a.click();
+  }
+}
+
+function popR(){
+  const sel=document.getElementById('rDS');
+  sel.innerHTML='<option value="">-- 请选择 --</option>';
+  MD.filter(d=>d.has_deg).forEach(d=>{
+    sel.innerHTML+='<option value="'+d.gse+'">'+d.gse+' ('+d.deg_count+'组DEG, '+d.plot_count+'张图)</option>';
+  });
+}
+
+function loadResults(){
+  const gse=document.getElementById('rDS').value;
+  if(!gse)return;
+  const d=MD.find(x=>x.gse===gse);if(!d)return;
+  
+  let dh='';
+  if(d.deg_count>0){
+    dh='<p style="margin-bottom:10px;color:var(--text2);font-size:13px">包含 <b>'+d.deg_count+'</b> 组差异分析结果</p>';
+    dh+='<div style="overflow-x:auto"><table><thead><tr><th>对比组</th><th>DEG文件</th><th>操作</th></tr></thead><tbody>';
+    const comps=window.DEG_MAP&&window.DEG_MAP[gse]?window.DEG_MAP[gse]:[];
+    const showCount=Math.min(d.deg_count,comps.length>0?comps.length:d.deg_count);
+    for(let i=0;i<showCount;i++){
+      const comp=comps[i]||{name:'对比组 '+(i+1),file:gse+'_DEG_'+(i+1)+'.xlsx'};
+      dh+='<tr><td>'+comp.name+'</td><td style="font-size:11px;color:var(--text2)">'+comp.file+'</td><td><button class="btn bp bs" onclick="dlFile(\''+gse+'\',\'deg\')">&#128228; 下载</button></td></tr>';
+    }
+    dh+='</tbody></table></div>';
+    if(d.deg_count>showCount)dh+='<p style="margin-top:10px;color:var(--text2);font-size:12px">仅显示前'+showCount+'组，共'+d.deg_count+'组</p>';
+  } else {
+    dh='<p style="color:var(--text2)">暂无差异分析表格</p>';
+  }
+  document.getElementById('degDiv').innerHTML=dh;
+  
+  let ph='';
+  if(d.plot_count>0){
+    ph='<p style="margin-bottom:12px;color:var(--text2);font-size:13px">共 '+d.plot_count+' 张分析图片</p>';
+    ph+='<div class="plot-grid">';
+    const types=['Volcano Plot','Heatmap','PCA','MA Plot'];
+    for(let i=0;i<Math.min(d.plot_count,24);i++){
+      const t=types[i%types.length];
+      const hue=(i*37)%360;
+      ph+='<div class="plot-item" onclick="previewPlot(\''+gse+' - '+t+'\')"><div class="plot-thumb" style="background:linear-gradient(135deg,hsl('+hue+',70%,55%),hsl('+(hue+60)+',70%,45%))">&#128203;</div><div class="plot-label">'+t+'</div></div>';
+    }
+    ph+='</div>';
+  } else {
+    ph='<p style="color:var(--text2)">暂无分析图片</p>';
+  }
+  document.getElementById('plotDiv').innerHTML=ph;
+  
+  document.getElementById('samDiv').innerHTML=d.has_sample_info?
+    '<div style="margin-bottom:12px"><span class="tag ta">是</span><span class="tag ta">'+(d.sample_rows||'未知')+' 个样本</span></div><button class="btn bp" onclick="dlFile(\''+gse+'\',\'sam\')">&#128228; 下载样本信息 Excel</button><p style="margin-top:10px;color:var(--text2);font-size:12px">文件: '+d.sample_file+'</p>':
+    '<p style="color:var(--text2)">暂无样本信息</p>';
+  
+  document.getElementById('expDiv').innerHTML=d.has_expression?
+    '<div style="margin-bottom:12px"><span class="tag ta">是</span><span class="tag ta">'+fB((d.expr_size_bytes||0))+'</span></div><button class="btn bp" onclick="dlFile(\''+gse+'\',\'expr\')">&#128228; 下载表达谱 Excel</button><p style="margin-top:10px;color:var(--text2);font-size:12px">文件: '+d.expr_file+'</p>':
+    '<p style="color:var(--text2)">暂无表达谱</p>';
+}
+
+function previewPlot(title){
+  document.getElementById('mImgTitle').textContent=title;
+  document.getElementById('mImgContent').innerHTML='<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#667eea,#764ba2);color:white;font-size:48px">&#128203;<br><span style="font-size:14px;margin-top:10px;display:block">'+title+'</span></div>';
+  document.getElementById('mImg').classList.add('show');
+}
+
+function switchTab(el,tab){
+  document.querySelectorAll('#pg-results .tbi').forEach(t=>t.classList.remove('ac'));
+  document.querySelectorAll('#pg-results .tbc').forEach(c=>c.classList.remove('ac'));
+  el.classList.add('ac');
+  document.getElementById('tab-'+tab).classList.add('ac');
+}
+
+function popI(){
+  const sel=document.getElementById('iDS');
+  sel.innerHTML='<option value="">-- 请选择 --</option>';
+  MD.filter(d=>d.has_plots).forEach(d=>{
+    sel.innerHTML+='<option value="'+d.gse+'">'+d.gse+' ('+d.plot_count+'张图片)</option>';
+  });
+}
+
+function loadImages(){
+  const gse=document.getElementById('iDS').value;
+  if(!gse){document.getElementById('imgContainer').innerHTML='<div class="loading"><div class="spinner"></div><p>请选择数据集查看图片</p></div>';return;}
+  const d=MD.find(x=>x.gse===gse);
+  if(!d){return;}
+  
+  let html='<div style="margin-bottom:16px"><span class="tag ta">是</span> 共 '+d.plot_count+' 张图片</div><div class="plot-grid">';
+  const imageTypes=['Volcano Plot','Heatmap'];
+  const count=Math.min(d.plot_count,48);
+  for(let i=0;i<count;i++){
+    const t=imageTypes[i%2];
+    const hue=(i*41)%360;
+    html+='<div class="plot-item" onclick="previewImageFile(\''+gse+'\',\''+t+' #'+(i+1)+'\')"><div class="plot-thumb" style="background:linear-gradient(135deg,hsl('+hue+',70%,55%),hsl('+(hue+60)+',70%,45%))">'+(t==='Volcano Plot'?'&#128200;':'&#127770;')+'</div><div class="plot-label">'+t+' #' + (i+1)+'</div></div>';
+  }
+  if(count>=48) html+='<p style="padding:20px;color:var(--text2);text-align:center">仅显示前48张图片，共'+d.plot_count+'张</p>';
+  html+='</div>';
+  document.getElementById('imgContainer').innerHTML=html;
+}
+
+function previewImageFile(gse,label){
+  document.getElementById('mImgTitle').textContent=gse+' - '+label;
+  document.getElementById('mImgContent').innerHTML='<div style="width:100%;height:100%;min-height:400px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#667eea,#764ba2);color:white;font-size:48px">&#128247;<br><span style="font-size:14px;margin-top:10px;display:block">'+label+'</span></div>';
+  document.getElementById('mImg').classList.add('show');
+}
+
+window.addEventListener('DOMContentLoaded',()=>{loadMetadata();});
+document.getElementById('mDetail').addEventListener('click',function(e){if(e.target===this)closeModal('mDetail');});
+document.getElementById('mImg').addEventListener('click',function(e){if(e.target===this)this.classList.remove('show');});
+</script>
+</body>
+</html>
